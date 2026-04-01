@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cute Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }.container {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4d88;
+  margin-bottom: 20px;
+}
+
+.bear {
+  font-size: 100px;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yes {
+  background: linear-gradient(45deg, #ff66a3, #ff99cc);
+  border: none;
+  color: white;
+}
+
+.no {
+  background: transparent;
+  border: 2px solid #ff66a3;
+  color: #ff66a3;
+  position: relative;
+}
+
+.message {
+  margin-top: 20px;
+  color: #ff3385;
+  font-size: 20px;
+  display: none;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: float 6s infinite ease-in;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: pink;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: -10px;
+  top: 0;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .bear { font-size: 70px; }
+  h1 { font-size: 22px; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Wach katbghini ?</h1>
+    <div class="bear">🧸</div>
+    <div class="buttons">
+      <button class="yes">AH</button>
+      <button class="no">LA</button>
+    </div>
+    <div class="message">Ana tanbghik bzff 💗🎀</div>
+  </div>  <script>
+    const yesBtn = document.querySelector('.yes');
+    const noBtn = document.querySelector('.no');
+    const message = document.querySelector('.message');
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    // create floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script></body>
+</html>
